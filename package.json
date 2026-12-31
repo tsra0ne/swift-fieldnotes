@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "python3 -m http.server 4173 --bind 127.0.0.1 --directory docs",
+    "build:docc": "node scripts/build-docc.mjs",
     "verify": "node scripts/verify.mjs"
   }
 }

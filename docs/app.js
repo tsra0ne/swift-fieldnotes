@@ -38,6 +38,7 @@ const projectIDs = new Set(projects.map(project => project.id));
 const items = [...lessons, ...projects];
 const total = lessons.length;
 const storageKey = "swift-fieldnotes-v1";
+const doccOverview = "./docc/tutorials/swift-fieldnotes/";
 const scratch = {
   id: "playground",
   starter: [
@@ -177,6 +178,7 @@ function home() {
         ${progressSummary()}
       </div>
       <div class="card-grid">${units.map(unitCard).join("")}</div>
+      <div class="actions">${button("Browse Swift-DocC tutorials", doccOverview, "secondary", "arrow")}</div>
     </div>
   </section>
   <section class="section projects" id="projects">
@@ -313,7 +315,10 @@ function lessonPage(item) {
         <div class="overline">${summary} · ${item.minutes} min</div>
         <h1>${escape(item.title)}</h1>
         <p>${escape(item.summary)}</p>
-        <div class="actions"><button class="button secondary small" type="button" data-action="jump">Jump to practice ↓</button></div>
+        <div class="actions">
+          <button class="button secondary small" type="button" data-action="jump">Jump to practice ↓</button>
+          ${button("Read in Swift-DocC", "./docc/tutorials/swiftfieldnotes/" + item.id + "/", "secondary small", "arrow")}
+        </div>
       </header>
       ${item.sections.map(section => `<section class="reading-section"><h2>${escape(section.title)}</h2><p>${prose(section.body)}</p></section>`).join("")}
       ${item.example ? `<h2 class="article-heading">Worked example</h2>${codePanel(item.example, "example.swift", "worked-example")}` : ""}
@@ -327,6 +332,7 @@ function lessonPage(item) {
 
 function referencePage() {
   const chapters = [
+    ["Swift Fieldnotes tutorials", doccOverview, "The course’s guided lessons and projects, rendered with Swift-DocC."],
     ["Introduction and language guide", book, "The official Swift language guide and language reference."],
     ["Install Swift", setup, "Choose a Swift toolchain for macOS, Linux, or Windows and check it with swift --version."],
     ["Swift Package Manager", "https://docs.swift.org/swiftpm/documentation/packagemanagerdocs/", "Create packages and organize sources, dependencies, and tests."],
@@ -360,7 +366,7 @@ function notFound() {
 function render({ focus = false } = {}) {
   stopPlayground?.();
   stopPlayground = undefined;
-  const [page = "", id] = location.hash.replace(/^#\/?/, "").split("/");
+  const [page = "", id, section] = location.hash.replace(/^#\/?/, "").split("/");
   const unit = page === "unit" && units.find(candidate => candidate.id === id);
   const item = page === "lesson" ? lessons.find(lesson => lesson.id === id)
     : page === "project" ? projects.find(project => project.id === id) : null;
@@ -399,8 +405,9 @@ function render({ focus = false } = {}) {
     else link.removeAttribute("aria-current");
   }
   if (focus) main.focus({ preventScroll: true });
-  const target = ["curriculum", "projects"].includes(page) ? document.getElementById(page) : null;
-  if (target) target.scrollIntoView();
+  const target = item && section === "practice" ? document.getElementById("practice")
+    : ["curriculum", "projects"].includes(page) ? document.getElementById(page) : null;
+  if (target) target.scrollIntoView({ behavior: section === "practice" ? "instant" : "smooth" });
   else window.scrollTo({ top: 0, behavior: "instant" });
 }
 

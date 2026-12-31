@@ -1,0 +1,12 @@
+{
+  "theme": {
+    "typography": {
+      "html-font": "'DM Sans', system-ui, sans-serif"
+    },
+    "color": {
+      "fill": { "light": "#fbf8f1", "dark": "#24231f" },
+      "fill-secondary": { "light": "#fffdf8", "dark": "#302e29" },
+      "figure-blue": { "light": "#a63320", "dark": "#ffad93" }
+    }
+  }
+}

@@ -25,7 +25,13 @@ Serve the static files with Python 3 and open [localhost:4173](http://127.0.0.1:
 python3 -m http.server 4173 --bind 127.0.0.1 --directory docs
 ```
 
-With Node.js installed, `npm start` runs the same command. The site has no package dependencies or build step. GitHub Pages serves `main:/docs`.
+With Node.js installed, `npm start` runs the same command. GitHub Pages serves the static site from `main:/docs`.
+
+## Swift-DocC tutorials
+
+[Browse the Swift-DocC course](https://tsra0ne.github.io/swift-fieldnotes/docc/tutorials/swift-fieldnotes/). It uses Swift-DocC’s tutorial overview, chapters, steps, and code listings. Each tutorial links directly to its interactive exercise.
+
+Run `npm run build:docc` with Xcode and Node.js installed. The builder assembles a `.docc` catalog from the same curriculum modules, compiles it with `xcrun docc`, and publishes the static result to `docs/docc`. Regenerate that directory when changing lesson content. For a local DocC preview under the server root, set `SWIFT_FIELDNOTES_URL=http://127.0.0.1:4173/` for the build.
 
 ## Run and check Swift
 
