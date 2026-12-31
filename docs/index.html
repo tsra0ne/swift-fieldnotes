@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf8f1">
+  <meta name="description" content="Learn Swift from your first line of code to advanced language features through guided tutorials, practical exercises, and projects.">
+  <title>Swift Fieldnotes · Learn Swift by doing</title>
+  <link rel="icon" href="./assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#/" aria-label="Swift Fieldnotes home"><span class="brand-mark" data-icon="bird"></span><span>Swift<span class="brand-weight"> Fieldnotes</span></span></a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="#/curriculum" data-nav="curriculum">Curriculum</a>
+        <a href="#/projects" data-nav="projects">Projects</a>
+        <a href="#/reference" data-nav="reference">Reference</a>
+      </nav>
+      <div class="header-actions">
+        <button class="search-button" id="open-search" type="button" aria-label="Search the course" aria-haspopup="dialog"><span data-icon="search"></span><span class="search-label">Search</span><kbd>⌘ K</kbd></button>
+        <a class="progress-link" href="#/progress" aria-label="Your progress" data-nav="progress"><span data-icon="chart"></span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <noscript><div class="wrap noscript"><h1>Swift Fieldnotes</h1><p>Enable JavaScript to browse the interactive course. The <a href="https://docs.swift.org/latest/documentation/the-swift-programming-language/">Swift language guide</a> is available separately.</p></div></noscript>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="brand" href="#/"><span class="brand-mark" data-icon="bird"></span><span>Swift<span class="brand-weight"> Fieldnotes</span></span></a>
+        <p>An independent, open-source course on the Swift language.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#/curriculum">Curriculum</a>
+        <a href="https://docs.swift.org/latest/documentation/the-swift-programming-language/">The Swift Book <span data-icon="external"></span></a>
+        <a href="https://github.com/tsra0ne/swift-fieldnotes">GitHub <span data-icon="external"></span></a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <form method="dialog" class="search-head">
+      <span data-icon="search"></span>
+      <label for="search-query" id="search-title" class="visually-hidden">Search lessons and projects</label>
+      <input id="search-query" type="search" placeholder="Search lessons and projects…" autocomplete="off">
+      <button class="key-button" id="close-search" type="button" aria-label="Close search">Esc</button>
+    </form>
+    <div class="search-results" id="search-results"></div>
+  </dialog>
+  <div id="announcement" class="visually-hidden" role="status"></div>
+</body>
+</html>
