@@ -2,9 +2,9 @@ export default {
   id: "foundations", title: "Foundations", level: "Beginner", icon: "terminal", color: "peach",
   description: "Write your first Swift program and get comfortable with values, text, and optionals.",
   lessons: [
-["hello-swift","Your first Swift program",12,"guided-tour","Create a Swift file, run it from Terminal, and read its output.",
-["Run a script|Install Swift and run `swift --version` in Terminal. Save the example as `hello.swift` and run `swift hello.swift` from the folder containing it. Swift compiles and runs the file, and `print` writes a line to standard output.",
-"Read a diagnostic|Delete a closing quote and run the file again. Start with the first compiler diagnostic and use its file name, line, and column to locate the problem. A later error can be a consequence of an earlier one.",
+["hello-swift","Your first Swift program",12,"guided-tour","Run a Swift script and read its output and diagnostics.",
+["Run a script|Copy the worked example into the playground and choose Run code. Swift compiles your source and runs it. Each call to `print` writes a line to standard output, which appears in the Output panel.",
+"Read a diagnostic|Delete a closing quote and run the code again. Start with the first compiler diagnostic and use its line and column to locate the problem. A later error can be a consequence of an earlier one.",
 "Trace the order|Top-level statements in this script run in source order. A comment beginning with `//` is ignored by the compiler. Use a comment to explain a choice when the code alone cannot explain it."],
 String.raw`print("Hello, trail!")
 print("Ready to explore.")`,

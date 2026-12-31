@@ -176,12 +176,12 @@ print(total)`,"100"],
 ["sendable","Sendable values and isolation boundaries",27,"concurrency","Design values you can move between concurrency domains.",
 ["Reason about transfers|A `Sendable` value can cross concurrency domains safely. A struct whose stored properties are sendable can declare that conformance. Mutable class instances need a strategy such as actor isolation or properly synchronized state.",
 "Audit closures|`@Sendable` constrains closure captures so the same callback can safely cross domains. An explicit capture list can snapshot a value before creating the closure. A mutable local variable captured by reference may fail sendability checking.",
-"Read the language mode|Swift 6 mode enforces strict concurrency checking. Compile experiments with `swift -swift-version 6` to surface violations. `@unchecked Sendable` transfers responsibility for thread safety to the programmer."],
+"Read the language mode|The playground uses Swift 6 language mode, which enforces strict concurrency checking. With a local toolchain, use `swift -swift-version 6` for the same checks. `@unchecked Sendable` transfers responsibility for thread safety to the programmer."],
 String.raw`struct Snapshot: Sendable { let distance: Int }
 func run(_ work: @Sendable () -> Int) -> Int { work() }
 let snapshot = Snapshot(distance: 7)
 print(run { snapshot.distance })`,
-"Capture a stable trail reading","Create a @Sendable closure that returns the initial value of distance even after it changes. Compile in Swift 6 language mode to validate the capture.",
+"Capture a stable trail reading","Create a @Sendable closure that returns the initial value of distance even after it changes. Run the exercise to validate the capture in Swift 6 language mode.",
 "Use `[distance]` in the closure’s capture list.",
 String.raw`var distance = 7
 let reading: @Sendable () -> Int = { 0 } // TODO: Capture distance by value.

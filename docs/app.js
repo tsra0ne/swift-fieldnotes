@@ -1,4 +1,5 @@
 import { book, setup, units, lessons, projects } from "./curriculum/index.js";
+import { runSwift } from "./swift-runner.js";
 
 const paths = {
   bird: '<path fill="currentColor" stroke="none" d="M2 8.5 10.1 12 20 3.2l-3.8 10.1 5.5 2.8-7.5.7-5.8 4.1 1.4-5.7z"/>',
@@ -20,7 +21,7 @@ const paths = {
   cloud: '<path d="M7 16a4 4 0 1 1 .5-7.97 5.5 5.5 0 0 1 10 2A3 3 0 1 1 18 16H7zM8 19l-1 2m5-2-1 2m5-2-1 2"/>',
   chevron: '<path d="m9 5 7 7-7 7"/>',
   check: '<path d="m5 12 4 4L19 6"/>',
-  download: '<path d="M12 4v11m-4-4 4 4 4-4M5 16v4h14v-4"/>',
+  play: '<path d="m8 5 11 7-11 7V5Z"/>',
   flag: '<path d="M5 21V4m0 1c5-4 8 4 14 0v10c-6 4-9-4-14 0"/>'
 };
 
@@ -37,6 +38,17 @@ const projectIDs = new Set(projects.map(project => project.id));
 const items = [...lessons, ...projects];
 const total = lessons.length;
 const storageKey = "swift-fieldnotes-v1";
+const scratch = {
+  id: "playground",
+  starter: [
+    'let trails = ["Cedar Loop", "Ridge Trail", "Fern Creek"]',
+    "",
+    "for (index, trail) in trails.enumerated() {",
+    '    print("\\(index + 1). \\(trail)")',
+    "}"
+  ].join("\n")
+};
+let stopPlayground;
 
 function loadProgress() {
   try {
@@ -140,12 +152,12 @@ function home() {
         <div>
           <span class="kicker">A hands-on Swift course</span>
           <h1>Learn Swift.<br><em>Build for real.</em></h1>
-          <p>From your first line of code to Swift’s most powerful features. Learn through guided tutorials, practical exercises, and projects you can run yourself.</p>
+          <p>From your first line of code to Swift’s most powerful features. Learn through guided tutorials, interactive exercises, and projects you can run in your browser.</p>
           <div class="actions">${button(startLabel, linkTo(startItem()), "primary", "arrow")}${button("Explore curriculum", "#/curriculum")}</div>
         </div>
         <figure class="hero-visual">
           <img src="./assets/paper-swift.jpg" width="1400" height="933" alt="A folded red-orange paper swift in flight">
-          <a class="code-preview" href="${linkTo(lessons[0])}" aria-label="Open the Hello Swift lesson">
+          <a class="code-preview" href="#/playground" aria-label="Open the Swift playground">
             <span class="preview-top"><span>hello.swift</span>${icon("arrow")}</span>
             <code><span class="preview-call">print</span>(<span class="preview-string">"Hello, Swift!"</span>)</code>
           </a>
@@ -223,30 +235,51 @@ function codePanel(code, label, id) {
 }
 
 function practice(item) {
-  const filename = item.id + ".swift";
   return `<section class="practice" id="practice" aria-labelledby="practice-title">
       <div class="overline">${icon("terminal")} Hands-on practice</div>
       <h2 id="practice-title">${escape(item.task)}</h2>
       <p>${prose(item.prompt)}</p>
-      <div class="code-panel editor-panel">
-        <div class="code-toolbar"><label for="editor">${filename}</label><button class="copy-button" type="button" data-copy="editor">Copy</button></div>
-        <textarea class="editor" id="editor" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
-      </div>
-      <div class="actions editor-actions">
-        <button class="button secondary small" type="button" data-action="download">${icon("download")} Download Swift file</button>
-        <button class="button secondary small" type="button" data-action="reset">Reset starter</button>
-      </div>
-      <p class="exercise-note">Edit the starter, download it, then run <code>swift -swift-version 6 ${filename}</code> in the download folder of your <a href="${setup}">Swift-enabled</a> terminal.</p>
+      ${playgroundEditor(item.id + ".swift", true)}
       <details class="exercise-detail"><summary>Show a hint</summary><p>${prose(item.hint)}</p></details>
       <details class="exercise-detail"><summary>View the solution</summary>${codePanel(item.solution, "solution.swift", "solution-code")}</details>
       <details class="exercise-detail"><summary>View expected output</summary>${codePanel(item.expected, "Expected output", "expected-output")}</details>
-      <form id="check-form">
-        <label class="output-label" for="output">Paste your terminal output to check it</label>
-        <textarea class="output" id="output" rows="2" spellcheck="false" placeholder="Paste stdout here…" required></textarea>
-        <button class="button secondary small" type="submit">Check output</button>
-        <div id="feedback" class="feedback" role="status"></div>
-      </form>
     </section>`;
+}
+
+function playgroundEditor(filename, isExercise = false) {
+  return `<div class="playground-workspace">
+    <div class="code-panel editor-panel">
+      <div class="code-toolbar"><label for="editor">${filename}</label><button class="copy-button" type="button" data-copy="editor">Copy</button></div>
+      <textarea class="editor" id="editor" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    </div>
+    <section class="console-panel" aria-labelledby="console-title">
+      <div class="console-toolbar"><h3 id="console-title">Output</h3><span id="runner-version"></span></div>
+      <pre id="run-output" tabindex="0" class="console-placeholder">Run code to see its output.</pre>
+      <pre id="run-diagnostics" tabindex="0" aria-label="Swift diagnostics" hidden></pre>
+    </section>
+  </div>
+  <div class="actions editor-actions">
+    <button class="button primary small" type="button" data-action="run" aria-keyshortcuts="Control+Enter Meta+Enter">${icon("play")} Run code</button>
+    ${isExercise ? '<button class="button secondary small" type="button" data-action="check">Check exercise</button>' : ""}
+    <button class="button secondary small" type="button" data-action="stop" hidden>Stop</button>
+    <button class="button secondary small" type="button" data-action="reset">Reset starter</button>
+    <kbd class="run-shortcut" aria-hidden="true">⌘ / Ctrl + Enter</kbd>
+  </div>
+  <p class="runner-service">Running code sends the current editor contents to <a href="https://swiftfiddle.com/">SwiftFiddle</a>.</p>
+  <div id="feedback" class="feedback" role="status"></div>`;
+}
+
+function playgroundPage() {
+  return `<div class="wrap plain-page standalone">
+    <header class="plain-title">
+      <h1>Swift playground</h1>
+      <p>Try a Swift idea, inspect its output, or use the playground alongside a lesson.</p>
+    </header>
+    <section class="practice" aria-label="Swift playground editor">
+      ${playgroundEditor("playground.swift")}
+    </section>
+    <p class="lesson-note">Want a guided challenge? <a href="${linkTo(lessons[0])}">Try your first Swift program</a>.</p>
+  </div>`;
 }
 
 function completionButton(item) {
@@ -325,6 +358,8 @@ function notFound() {
 }
 
 function render({ focus = false } = {}) {
+  stopPlayground?.();
+  stopPlayground = undefined;
   const [page = "", id] = location.hash.replace(/^#\/?/, "").split("/");
   const unit = page === "unit" && units.find(candidate => candidate.id === id);
   const item = page === "lesson" ? lessons.find(lesson => lesson.id === id)
@@ -348,6 +383,10 @@ function render({ focus = false } = {}) {
   } else if (page === "reference") {
     title = "Swift reference";
     main.innerHTML = referencePage();
+  } else if (page === "playground") {
+    title = "Swift playground";
+    main.innerHTML = playgroundPage();
+    bindPlayground(scratch);
   } else if (["", "curriculum", "projects"].includes(page)) {
     main.innerHTML = home();
   } else {
@@ -377,42 +416,142 @@ function setCompletion(item, done) {
 }
 
 function bindLesson(item) {
-  const editor = main.querySelector("#editor");
-  editor.value = loadDraft(item);
-  editor.addEventListener("input", () => saveDraft(item.id, editor.value));
-  const output = main.querySelector("#output");
-  const feedback = main.querySelector("#feedback");
-  main.querySelector("#check-form").addEventListener("submit", event => {
-    event.preventDefault();
-    const normalize = text => text.replace(/\r\n/g, "\n").trimEnd();
-    const match = normalize(output.value) === normalize(item.expected);
-    feedback.classList.toggle("ok", match);
-    feedback.textContent = match ? "Output matches. Practice complete." : "The output differs. Review the expected lines and check their order and spacing.";
-    if (match) setCompletion(item, true);
-  });
+  const editor = bindPlayground(item, () => setCompletion(item, true));
   main.querySelector('[data-action="jump"]').addEventListener("click", () => {
     editor.focus({ preventScroll: true });
     main.querySelector("#practice").scrollIntoView();
-  });
-  main.querySelector('[data-action="download"]').addEventListener("click", () => {
-    const url = URL.createObjectURL(new Blob([editor.value + "\n"], { type: "text/plain;charset=utf-8" }));
-    const download = document.createElement("a");
-    download.href = url;
-    download.download = item.id + ".swift";
-    download.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  });
-  main.querySelector('[data-action="reset"]').addEventListener("click", () => {
-    if (editor.value !== item.starter && !window.confirm("Reset this exercise to its starter code?")) return;
-    editor.value = item.starter;
-    saveDraft(item.id, editor.value);
-    feedback.textContent = "Starter code restored.";
   });
   main.querySelector(".lesson-actions").addEventListener("click", event => {
     if (!event.target.closest('[data-action="complete"]')) return;
     setCompletion(item, !progress.done.has(item.id));
     main.querySelector('[data-action="complete"]').focus({ preventScroll: true });
   });
+}
+
+function bindPlayground(item, onPass) {
+  const editor = main.querySelector("#editor");
+  const output = main.querySelector("#run-output");
+  const diagnostics = main.querySelector("#run-diagnostics");
+  const version = main.querySelector("#runner-version");
+  const feedback = main.querySelector("#feedback");
+  const run = main.querySelector('[data-action="run"]');
+  const check = main.querySelector('[data-action="check"]');
+  const stop = main.querySelector('[data-action="stop"]');
+  let activeRun = null;
+  let lastSource = null;
+
+  function showStatus(message, state = "") {
+    feedback.textContent = message;
+    feedback.dataset.state = state;
+  }
+
+  function setBusy(busy) {
+    run.disabled = busy;
+    if (check) check.disabled = busy;
+    stop.hidden = !busy;
+  }
+
+  function showOutput(newOutput = "", newDiagnostics = "", emptyMessage = "No output.") {
+    output.textContent = newOutput || emptyMessage;
+    output.classList.toggle("console-placeholder", !newOutput);
+    diagnostics.textContent = newDiagnostics;
+    diagnostics.hidden = !newDiagnostics;
+  }
+
+  async function execute(checkExercise) {
+    if (activeRun) return;
+    const source = editor.value;
+    if (!source.trim()) {
+      showStatus("Enter some Swift code to run.", "error");
+      editor.focus();
+      return;
+    }
+
+    const request = new AbortController();
+    activeRun = request;
+    const timeout = setTimeout(() => request.abort("timeout"), 42000);
+    lastSource = null;
+    setBusy(true);
+    showOutput("", "", "Waiting for Swift…");
+    version.textContent = "";
+    showStatus(checkExercise ? "Running your exercise…" : "Running Swift…");
+
+    try {
+      const result = await runSwift(source, { signal: request.signal, check: checkExercise });
+      if (request.signal.aborted) return;
+      lastSource = source;
+      showOutput(result.output, result.diagnostics);
+      version.textContent = result.version;
+      const failure = /(?:^|:\s+)(?:fatal )?error:|stack dump:|execution timed out/im.test(result.diagnostics);
+      if (editor.value !== source) {
+        showStatus("The output is from your previous draft. Run your updated code.");
+      } else if (failure) {
+        showStatus("Swift reported an error. Review the diagnostics above.", "error");
+      } else if (!checkExercise) {
+        showStatus("Run finished.", "success");
+      } else if (!result.completed) {
+        showStatus("The program ended before the exercise check could finish.", "error");
+      } else if (result.output.replace(/\r\n/g, "\n").trimEnd() === item.expected.trimEnd()) {
+        showStatus("Output matches. Exercise complete.", "success");
+        onPass();
+      } else {
+        showStatus("The output differs. Compare it with the expected output below.", "error");
+      }
+    } catch (error) {
+      if (!request.signal.aborted) {
+        showOutput("", "", "Output unavailable.");
+        showStatus(error.message || "SwiftFiddle couldn’t finish this run.", "error");
+      }
+    } finally {
+      clearTimeout(timeout);
+      if (activeRun === request) {
+        activeRun = null;
+        setBusy(false);
+        if (request.signal.reason === "timeout") {
+          showOutput("", "", "Output unavailable.");
+          showStatus("This run timed out. Try a shorter program.", "error");
+        } else if (request.signal.reason === "stop") {
+          showOutput("", "", "Run stopped.");
+          showStatus("Run stopped.");
+        }
+        if (document.activeElement === stop || document.activeElement === document.body) editor.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  stopPlayground = () => {
+    const request = activeRun;
+    activeRun = null;
+    request?.abort();
+  };
+  editor.value = loadDraft(item);
+  editor.addEventListener("input", () => {
+    saveDraft(item.id, editor.value);
+    if (lastSource !== null && lastSource !== editor.value) {
+      showStatus("Code changed. Run it again to refresh the output.");
+    }
+  });
+  editor.addEventListener("keydown", event => {
+    if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+      event.preventDefault();
+      execute(false);
+    }
+  });
+  run.addEventListener("click", () => execute(false));
+  check?.addEventListener("click", () => execute(true));
+  stop.addEventListener("click", () => activeRun?.abort("stop"));
+  main.querySelector('[data-action="reset"]').addEventListener("click", () => {
+    if (editor.value !== item.starter && !window.confirm("Reset this editor to its starter code?")) return;
+    stopPlayground();
+    setBusy(false);
+    editor.value = item.starter;
+    saveDraft(item.id, editor.value);
+    lastSource = null;
+    showOutput("", "", "Run code to see its output.");
+    version.textContent = "";
+    showStatus("Starter code restored.");
+  });
+  return editor;
 }
 
 main.addEventListener("click", async event => {

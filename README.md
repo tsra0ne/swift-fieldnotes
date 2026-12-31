@@ -2,7 +2,7 @@
 
 [Open the course](https://tsra0ne.github.io/swift-fieldnotes/)
 
-Swift Fieldnotes is an independent, hands-on course covering the Swift language. It offers 40 lessons and three projects, with original worked examples, editable starter code, hints, and complete solutions. Learners run downloaded code in a real Swift toolchain and can compare its output on the site.
+Swift Fieldnotes is an independent, hands-on course covering the Swift language. It offers 40 lessons and three projects with original examples, editable exercises, hints, and solutions. Learners can run and check exercises from the course or experiment in a standalone Swift playground.
 
 ## Learning path
 
@@ -27,15 +27,13 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory docs
 
 With Node.js installed, `npm start` runs the same command. The site has no package dependencies or build step. GitHub Pages serves `main:/docs`.
 
-## Run Swift exercises
+## Run and check Swift
 
-Install a [Swift 6 toolchain](https://www.swift.org/install/), download the exercise, open a terminal in the file’s directory, and run it.
+Use **Run code** to see output and compiler diagnostics. **Check exercise** runs the current draft and compares its output with the expected result. Use **Cmd/Ctrl + Enter** from the editor to run the code. Running code sends the current source to the [SwiftFiddle](https://swiftfiddle.com/) Linux runner in Swift 6 language mode. The playground needs a network connection to that service.
 
-```sh
-swift -swift-version 6 hello-swift.swift
-```
+For development, install a [Swift 6 toolchain](https://www.swift.org/install/) and run `npm run verify` from the repository root with Node.js and Swift on the path. The verifier checks solution output as well as compiler and runtime success.
 
-To validate every worked example and solution, run `npm run verify` from the repository root with Node.js and Swift on the path. The verifier checks solution output as well as compiler and runtime success.
+Instrument Serif and DM Sans are served locally under the [SIL Open Font License](docs/assets/fonts/).
 
 ## Contributing
 
