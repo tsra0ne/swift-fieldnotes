@@ -43,4 +43,15 @@ Each unit lives in its own module under `docs/curriculum/`. A lesson should incl
 
 For language details, consult [The Swift Programming Language](https://docs.swift.org/latest/documentation/the-swift-programming-language/). The guided format was inspired by [Apple’s App Dev Tutorials](https://developer.apple.com/tutorials/app-dev-training).
 
-The project is licensed under [MIT](LICENSE). The paper-swift artwork in `docs/assets/paper-swift.jpg` was generated for this course with OpenAI image generation. Apple did not produce or endorse this course.
+The project is licensed under [MIT](LICENSE).
+
+## Artwork
+
+OpenAI’s built-in ImageGen tool created `docs/assets/paper-swift.jpg`. The favicon in `docs/assets/favicon.png` is a crop of the same artwork.
+
+<details>
+<summary>Image generation prompt</summary>
+
+> Use case: stylized-concept. Asset type: right-side hero artwork for a premium independent Swift programming tutorial website. Generate landscape 3:2 image. Background is a nearly uniform warm ivory #faf7ef matte studio backdrop, gently sunlit. Subject: a single sculptural red-orange paper swift bird in flight, wings swept up and back, recognizable as a swift bird yet an original abstract origami sculpture, dynamic diagonal direction up and right, made of broad crisply folded triangular satin paper planes. Gallery-grade product photography with delightfully tactile paper finish, rich vivid persimmon coral and deep brick red on underside, hard and soft shadow falling right on warm paper under afternoon sun. Slight three-quarter overhead viewpoint, enough breathing room around the whole silhouette, all model tips entirely in frame. Bird centered around x=52% y=50%, occupies 77% canvas width. Background color close to ivory on all corners to blend into light website. Keep contrast and vivid coral, refined editorial still life. No text, no marks, no lettering, no extra objects, no border, no human, no generic colorful gradient. This is just standalone ungarnished hero photography, no UI rendered.
+
+</details>

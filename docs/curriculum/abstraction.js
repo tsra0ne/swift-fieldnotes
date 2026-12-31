@@ -103,7 +103,7 @@ where A.Reading == B.Reading {
 }
 let (first, second) = pair(Distance(kilometers: 5), Distance(kilometers: 9))
 print(first, second)`,"5 9"],
-["opaque-types","Opaque types and existentials",26,"opaqueandboxedprotocoltypes","Choose between a hidden concrete type and heterogeneous runtime values.",
+["opaque-types","Opaque types and existentials",26,"opaquetypes","Choose between a hidden concrete type and heterogeneous runtime values.",
 ["Read some as an implementation choice|A return type such as `some Sequence<Int>` hides the underlying result type from callers while preserving its identity. Each return path must produce the same underlying type for a given generic substitution.",
 "Read any as a runtime choice|`any Label` can hold different conforming values over time. It is useful for a heterogeneous array or a value chosen dynamically. Operations that need concrete associated type relationships may require a constrained existential or generic signature.",
 "Pick the direction of abstraction|A caller chooses a generic argument. An implementation chooses the concrete type of an opaque result. An existential can hold whichever conforming value the program chooses at runtime."],
